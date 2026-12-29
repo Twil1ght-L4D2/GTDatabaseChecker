@@ -1,74 +1,78 @@
 # GTAG Database Checker
 
-A small Gorilla Tag mod (BepInEx) that checks the players in your room against a public list of flagged accounts and shows a notification when it finds one.
+Un petit mod Gorilla Tag (BepInEx) qui vérifie les joueurs de ta room avec une liste publique de comptes signalés et affiche une notification quand il en trouve un.
 
-- **No menu.** It runs in the background. No buttons, no pages, no key to press.
-- **Custom notification cards** in the top-right corner of your view (top-left if you set `Side = Left`; VR and desktop): rounded dark card, colored accent border and soft glow that pulse, round badge icon (`!` for alerts, `i` for system cards), a pill chip (`FLAGGED`, `SYSTEM`), player name, flag label and a drain bar. Cards slide in and fade out.
-- **Optional halo** above flagged players: a thin fixed ring, a soft ring that pulses outward and a small center diamond, colored with the color from the list.
-- **Auto-updating list.** Downloads `playerlist.json` at startup and refreshes it every few minutes, so new entries apply without restarting the game.
+- **Pas de menu.** Le mod tourne en arrière-plan. Pas de boutons, pas de pages, pas de touche à appuyer.
+- **Cartes de notification** en haut à droite de l'écran (en haut à gauche si tu mets `Side = Left` ; VR et PC) : carte sombre arrondie, bordure colorée et halo doux qui pulsent, badge rond (`!` pour les alertes, `i` pour les infos système), une pastille (`FLAGGED`, `SYSTEM`), le pseudo, le label et une barre de temps. Les cartes glissent et s'effacent.
+- **Halo en option** au-dessus des joueurs signalés : un anneau fin fixe, un anneau doux qui pulse vers l'extérieur et un petit losange au centre, de la couleur de la liste.
+- **Liste mise à jour toute seule.** Elle télécharge `playerlist.json` au démarrage et le rafraîchit toutes les quelques minutes. Les nouveaux joueurs sont pris en compte sans redémarrer le jeu.
 
-The list comes from:
+La liste vient de :
 `https://raw.githubusercontent.com/Twil1ght-L4D2/GorillaTag-ModChecker-List/refs/heads/main/playerlist.json`
 
-> Preview the notification cards in a browser: open `preview.html` (fake game background, buttons to trigger cards, corner and duration controls).
+Page de la liste : [twil1ght-l4d2.github.io/GorillaTag-ModChecker-List](https://twil1ght-l4d2.github.io/GorillaTag-ModChecker-List/)
+
+Tous les tricheurs de la liste sont trouvés par la communauté française de Gorilla Tag.
+
+> Ce projet est fait avec de l'aide de l'IA.
 
 ---
 
-## Download
+## Téléchargement
 
-- DLL: [GtDatabaseChecker.dll](https://github.com/Twil1ght-L4D2/GTDatabaseChecker/raw/main/release/GtDatabaseChecker.dll)
-- Releases: [github.com/Twil1ght-L4D2/GTDatabaseChecker/releases](https://github.com/Twil1ght-L4D2/GTDatabaseChecker/releases)
-- Source code: [github.com/Twil1ght-L4D2/GTDatabaseChecker](https://github.com/Twil1ght-L4D2/GTDatabaseChecker)
+- DLL : [GtDatabaseChecker.dll](https://github.com/Twil1ght-L4D2/GTDatabaseChecker/releases/download/v1.0.0/GtDatabaseChecker.dll)
+- Releases : [github.com/Twil1ght-L4D2/GTDatabaseChecker/releases](https://github.com/Twil1ght-L4D2/GTDatabaseChecker/releases)
+- Code source : [github.com/Twil1ght-L4D2/GTDatabaseChecker](https://github.com/Twil1ght-L4D2/GTDatabaseChecker)
 
-The project is open source under the MIT license. See [LICENSE](LICENSE).
+Le projet est open source sous licence MIT. Voir [LICENSE](LICENSE).
 
 ---
 
 ## Installation
 
-1. Install [BepInEx](https://github.com/BepInEx/BepInEx) (the version used by Gorilla Tag mods).
-2. Copy `GtDatabaseChecker.dll` into:
+1. Installe [BepInEx](https://github.com/BepInEx/BepInEx) (la version utilisée par les mods Gorilla Tag).
+2. Copie `GtDatabaseChecker.dll` dans :
    `Gorilla Tag/BepInEx/plugins/`
-3. Start the game. On spawn you get a short card: `Database ready · N flagged players`.
+3. Lance le jeu. Au spawn, tu vois une petite carte : `Database ready · N flagged players`.
 
-The mod does not need the list file on disk. It always downloads the latest version.
+Le mod n'a pas besoin du fichier de liste sur le disque. Il télécharge toujours la dernière version.
 
 ---
 
-## What happens in a room
+## Ce qui se passe dans une room
 
-- When you join a room, every flagged player already present gets one card:
+- Quand tu rejoins une room, chaque joueur signalé déjà présent reçoit une carte :
   `DATABASE CHECKER` / `PlayerName` / `Cheater - Mod Menu` / `FLAGGED`.
-- When a flagged player joins after you, you get the same notification.
-- A flagged player gets only one notification per visit to the room. If they leave and join again, you get it again.
-- A pulsing ring floats above each flagged player's head (can be turned off).
+- Quand un joueur signalé rejoint après toi, tu reçois la même notification.
+- Un joueur signalé reçoit une seule notification par visite. S'il part et revient, tu la reçois de nouveau.
+- Un anneau qui pulse flotte au-dessus de chaque joueur signalé (peut être désactivé).
 
-If the download fails (offline, GitHub down), the mod keeps the last good list it downloaded in this session. If no list was ever downloaded, no player is flagged. The mod never flags players on its own.
+Si le téléchargement échoue (hors ligne, GitHub en panne), le mod garde la dernière bonne liste téléchargée dans la session. Si aucune liste n'a été téléchargée, aucun joueur n'est signalé. Le mod ne signale jamais un joueur tout seul.
 
 ---
 
 ## Configuration
 
-The first launch creates `BepInEx/config/yorha.databasechecker.cfg`.
+Au premier lancement, le mod crée `BepInEx/config/yorha.databasechecker.cfg`.
 
-| Section | Key | Default | Meaning |
+| Section | Clé | Défaut | Signification |
 |---|---|---|---|
-| Notifications | `Enabled` | `true` | Show notifications for flagged players. |
-| Notifications | `DurationSeconds` | `8` | How long a notification stays on screen. |
-| Notifications | `NotifyOnRoomJoin` | `true` | Alert for flagged players already in the room when you join. |
-| Notifications | `NotifyOnPlayerJoin` | `true` | Alert when a flagged player joins after you. |
-| Notifications | `Side` | `Right` | Screen corner for the cards: `Right` or `Left`. |
-| Halo | `Enabled` | `true` | Show a colored ring above flagged players. |
-| Database | `Url` | *(public list URL)* | URL of the `playerlist.json` file. |
-| Database | `RefreshMinutes` | `5` | How often the list is downloaded again (minimum 1). |
+| Notifications | `Enabled` | `true` | Afficher les notifications pour les joueurs signalés. |
+| Notifications | `DurationSeconds` | `8` | Durée d'affichage d'une notification, en secondes. |
+| Notifications | `NotifyOnRoomJoin` | `true` | Alerte pour les joueurs signalés déjà dans la room quand tu arrives. |
+| Notifications | `NotifyOnPlayerJoin` | `true` | Alerte quand un joueur signalé rejoint après toi. |
+| Notifications | `Side` | `Right` | Coin de l'écran pour les cartes : `Right` ou `Left`. |
+| Halo | `Enabled` | `true` | Afficher un anneau de couleur au-dessus des joueurs signalés. |
+| Database | `Url` | *(URL de la liste publique)* | URL du fichier `playerlist.json`. |
+| Database | `RefreshMinutes` | `5` | Fréquence de téléchargement de la liste, en minutes (minimum 1). |
 
-Changes to `Halo.Enabled` and `Notifications.Enabled` apply live. Other values apply on the next refresh or restart.
+Les changements de `Halo.Enabled` et `Notifications.Enabled` s'appliquent en direct. Les autres valeurs s'appliquent au prochain rafraîchissement ou au redémarrage.
 
 ---
 
-## List format
+## Format de la liste
 
-`playerlist.json` is a JSON object with a `specialPlayers` array:
+`playerlist.json` est un objet JSON avec un tableau `specialPlayers` :
 
 ```json
 {
@@ -84,35 +88,36 @@ Changes to `Halo.Enabled` and `Notifications.Enabled` apply live. Other values a
 }
 ```
 
-- `userId`: the player's Photon / PlayFab ID. This is the ID Gorilla Tag shows in the player's info; it cannot be changed by renaming.
-- `label`: text shown in the notification.
-- `color`: hex color (`#RRGGBB` or `RRGGBB`) used for the halo. White if missing or invalid.
+- `userId` : l'ID Photon / PlayFab du joueur. C'est l'ID que Gorilla Tag montre dans les infos du joueur ; il ne change pas avec le pseudo.
+- `label` : le texte affiché dans la notification.
+- `color` : couleur hex (`#RRGGBB` ou `RRGGBB`) utilisée pour le halo. Blanc si absent ou invalide.
 
-The mod ignores rows with an empty `userId`.
+Le mod ignore les lignes avec un `userId` vide.
 
 ---
 
-## Build from source
+## Compiler depuis le code source
 
-Requirements: .NET SDK, Gorilla Tag with BepInEx installed at the default Steam path.
+Prérequis : .NET SDK, Gorilla Tag avec BepInEx installé au chemin Steam par défaut.
 
 ```powershell
 dotnet build GtDatabaseChecker.csproj -c Release
 ```
 
-The build copies `GtDatabaseChecker.dll` to `BepInEx/plugins` automatically. Paths to the Gorilla Tag DLLs are at the top of `GtDatabaseChecker.csproj`; edit them if your install is not at `C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag`.
+Le build copie `GtDatabaseChecker.dll` dans `BepInEx/plugins` tout seul. Les chemins vers les DLL de Gorilla Tag sont en haut de `GtDatabaseChecker.csproj` ; modifie-les si ton installation n'est pas dans `C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag`.
 
-The notification cards are built in `NotificationUi.cs` with Unity UI and TextMeshPro, with no external UI library. Users only install one file.
+Les cartes de notification sont dans `NotificationUi.cs` avec Unity UI et TextMeshPro, sans bibliothèque UI externe. Les utilisateurs n'installent qu'un seul fichier.
 
 ---
 
 ## Notes
 
-- The checker only reads the public list. It does not detect mods from game data, and it does not send anything about you or other players.
-- The list is maintained by its authors. A flag is a claim from that list, not a proof.
+- Le mod lit seulement la liste publique. Il ne détecte pas les mods à partir des données du jeu, et il n'envoie rien sur toi ou les autres joueurs.
+- La liste est tenue par ses auteurs. Un signalement est une affirmation de cette liste, pas une preuve.
+- Ce projet est fait avec de l'aide de l'IA.
 
 ---
 
-## License
+## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. Voir [LICENSE](LICENSE).
